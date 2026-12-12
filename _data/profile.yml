@@ -13,7 +13,7 @@ avatar: /assets/img/common/avatar.jpg
 # --- Affiliation ---
 program: "Integrated MS-PhD Program in Physics"
 institution: "Korea Advanced Institute of Science and Technology (KAIST)"
-status: "Currently on academic leave for military service as a Military Science and Technology Soldier"
+status: "Completed military service in November 2026; returning to the program in March 2027"
 
 # --- Contact ---
 email: "sungmin.park@kaist.ac.kr"
@@ -25,16 +25,21 @@ social:
   linkedin: "https://www.linkedin.com/in/smpark-works"
   # instagram: "https://www.instagram.com/parksm0226"  # uncomment if needed
 
+# --- Projects ---
+# The emergence organization (swap for the emergence site once it exists)
+emergence_url: "https://github.com/emergence-project"
+
 # --- Research Interests ---
 research:
   physics:
-    - "Tensor Networks: Efficient representations of quantum many-body states"
-    - "Neural Network States: Machine learning approaches to quantum many-body problems"
-    - "Quantum Computing & Quantum Information: Computational aspects of quantum systems"
+    - "Entanglement in quantum many-body systems: multipartite entanglement and the modular commutator"
+    - "Topological phases of matter"
+    - "Frustrated magnetism and spin-wave theory: spin supersolids and magnon spectra"
+    - "Neural quantum states for real-time quantum dynamics"
   ml:
-    - "Physics-Informed Deep Learning: Applying ML techniques to solve physics problems"
-    - "Quantum Machine Learning: Quantum algorithms for machine learning tasks"
-    - "Computational Methods: Developing efficient algorithms for complex systems"
+    - "spintoolkit: open-source spin-wave theory for 2D spin models"
+    - "Emergence Workbench: agent-assisted theoretical research under human review"
+    - "Quantum CAD: modeling and simulation software for quantum devices"
 
 # --- Publications ---
 publications:
@@ -43,8 +48,8 @@ publications:
     venue: "Physical Review B 111, 075167"
     year: "2025"
     url: "https://journals.aps.org/prb/abstract/10.1103/PhysRevB.111.075167"
-  - title: "Spin-orbit-induced Instability and Finite-Temperature Stabilization of a Triangular-lattice Supersolid"
-    authors: "Seongjun Park, Sung-Min Park, Yun-Tak Oh, Hyun-Yong Lee, and Eun-Gook Moon"
-    venue: "arXiv:2601.20963"
+  - title: "Spin-orbit-induced instability and finite-temperature stabilization of a triangular-lattice supersolid"
+    authors: "Seongjun Park†, Sung-Min Park†, Yun-Tak Oh, Hyun-Yong Lee, and Eun-Gook Moon (†equal contribution)"
+    venue: "Physical Review B, accepted; arXiv:2601.20963"
     year: "2026"
     url: "https://arxiv.org/abs/2601.20963"

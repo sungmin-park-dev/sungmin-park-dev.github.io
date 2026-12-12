@@ -1,47 +1,48 @@
 ---
-title: "Linear Spin Wave Theory"
-description: "Open-source Python library for linear spin-wave theory (LSWT) — spin-system definitions, solvers, and observables for magnon spectra on 2D lattices."
+title: "spintoolkit"
+description: "Open-source Python package for two-dimensional spin models: classical ordered states, linear and nonlinear spin-wave theory, and neutron and topological observables."
 categories: [Projects]
 icon: fas fa-wave-square
-tags: ["Linear Spin Wave Theory", "Magnon Spectra", "Holstein-Primakoff"]
+tags: ["Spin-Wave Theory", "Magnon Spectra", "Python"]
 link: "https://github.com/sungmin-park-dev/Linear-Spin-Wave-Theory"
 github_repo: "sungmin-park-dev/Linear-Spin-Wave-Theory"
 permalink: /projects/linear-spin-wave-theory/
-order: 6
+order: 1
 status: in-progress
 project_type: software
 ---
 
 ## Overview
 
-Open-source Python library for linear spin-wave theory (LSWT): defines spin
-systems on a lattice, builds and diagonalizes the LSWT Hamiltonian, and
-computes magnon spectra and their quantum corrections. Generalized out of
-the spin-wave component of the
-[Spin Supersolid in Triangular Lattice](/projects/spin-wave-theory/)
-project into a reusable package — still alpha and under validation ahead of
-a public release.
+`spintoolkit` (package name `spin-toolkit`, MIT license) is a semiclassical
+toolkit for two-dimensional spin models. A Hamiltonian is written once as a
+`SpinModel`; the package finds classical ordered states and computes linear
+spin-wave theory and its observables from the same definition. It grew out of
+the spin-wave part of the
+[Spin Supersolid in Triangular Lattice](/projects/spin-wave-theory/) project
+and is in alpha (0.2.0), installed from GitHub.
 
-## Design
+## What it does
 
-- Separates system definition (`SpinSystem`), solving (`LSWTSolver`,
-  `SpinOptimizer`), results (`SolverResult`), observables, and
-  visualization into independent layers.
-- Exchange-matrix support for Heisenberg, XXZ, spin-orbit coupling,
-  Dzyaloshinskii-Moriya, and Kitaev interactions, alongside a dedicated
-  NBCP (Na₂BaCo(PO₄)₂) exchange matrix.
-- Keeps backward compatibility with the legacy dictionary-based input
-  format from earlier in the project.
+- Classical states: energy minimization on magnetic supercells,
+  Luttinger–Tisza, Monte Carlo, Landau–Lifshitz and Langevin dynamics.
+- Linear spin-wave theory for commensurate states and single-Q spirals, with
+  a stability check at continuous momenta.
+- Interacting spin waves: ground-state energy and magnon energies to order
+  1/S, decay rates, and the dynamical structure factor including the
+  two-magnon continuum.
+- Observables: band structures, magnetization curves, thermodynamics,
+  unpolarized neutron intensity, Berry curvature, Chern numbers and the
+  magnon thermal Hall effect.
+- Exact diagonalization of small clusters, used to check the spin-wave
+  results.
 
-## Status
+## Validation
 
-- `SpinSystem`, `LSWTSolver`, `SpinOptimizer`, and `SolverResult` are
-  implemented, along with spin-arrangement visualization.
-- Thermodynamic, topological, and correlation-function observables exist
-  as modules but aren't yet wired into a high-level solver interface.
-- Its main validation case reproduces LSWT results for Na₂BaCo(PO₄)₂,
-  checked against Woodland et al., *Physical Review B* 112, 104413 (2025)
-  and Gao et al., *npj Quantum Materials* 7, 89 (2022).
+The test suite compares against closed-form results, exact diagonalization
+and an earlier implementation. For the spin-1/2 triangular-lattice Heisenberg
+antiferromagnet it gives a ground-state energy of −0.5388 J per spin, the
+spin-wave value of Chubukov, Sachdev and Senthil (1994).
 
 ## Links
 
