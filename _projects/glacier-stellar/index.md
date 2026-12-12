@@ -7,6 +7,7 @@ github_repo: "sungmin-park-dev/glacier-stellar"
 permalink: /projects/glacier-stellar/
 order: 5
 status: completed
+published: false
 project_type: software
 ---
 
