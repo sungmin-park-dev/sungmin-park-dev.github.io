@@ -5,12 +5,11 @@ categories: [Projects]
 icon: fas fa-atom
 tags: ["Na₂BaCo(PO₄)₂", "Spin Wave Theory", "Holstein-Primakoff", "Magnon Spectra"]
 link: "https://arxiv.org/abs/2601.20963"
-paper: "arXiv:2601.20963 (2026)"
+paper: "Phys. Rev. B, accepted (2026)"
 permalink: /projects/spin-wave-theory/
 order: 2
-status: planned
+status: completed
 project_type: physics
-sitemap: false
 ---
 
 ## Overview
@@ -20,7 +19,8 @@ Na₂BaCo(PO₄)₂, combining spin-wave theory, tensor-network methods, and
 renormalization-group analysis to trace its stability against spin-orbit
 coupling and thermal fluctuations — the subject of ["Spin-orbit-induced
 Instability and Finite-Temperature Stabilization of a Triangular-lattice
-Supersolid"](https://arxiv.org/abs/2601.20963) (arXiv:2601.20963, 2026).
+Supersolid"](https://arxiv.org/abs/2601.20963), accepted in *Physical Review B*
+(arXiv:2601.20963, 2026).
 
 The code behind this splits into two parts: analysis scripts specific to
 this paper's tensor-network and renormalization-group calculations, and the
@@ -90,5 +90,5 @@ phases emerge as it grows?
 
 ## Links
 
-- [Spin-orbit-induced Instability and Finite-Temperature Stabilization of a Triangular-lattice Supersolid](https://arxiv.org/abs/2601.20963) — arXiv:2601.20963 (2026)
-- [Linear-Spin-Wave-Theory](https://github.com/sungmin-park-dev/Linear-Spin-Wave-Theory) — Python package for linear spin wave theory (LSWT) computation, generalized from this project's spin-wave component
+- [Spin-orbit-induced Instability and Finite-Temperature Stabilization of a Triangular-lattice Supersolid](https://arxiv.org/abs/2601.20963) — *Phys. Rev. B*, accepted (2026); arXiv:2601.20963
+- [spintoolkit](https://github.com/sungmin-park-dev/Linear-Spin-Wave-Theory) — Python package for spin-wave theory, generalized from this project's spin-wave component
