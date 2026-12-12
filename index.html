@@ -23,15 +23,12 @@ description: "Research implementations, and the software and design systems buil
 
   {% assign physics_projects = site.projects | where: 'project_type', 'physics' | sort: 'order' %}
   {% assign software_projects = site.projects | where: 'project_type', 'software' | sort: 'order' %}
+  {% assign home_projects = physics_projects | concat: software_projects %}
   {%- comment -%}
-    Reserved third category: project_type value "ml" (applied ML / signal
-    processing), for once a project is ready to publish. No tab or panel
-    exists for it yet — when the first entry is ready, add a third
-    project-tab / project-panel pair here following the physics/software
-    pattern above (ids ml-tab / ml-panel, number "03"), plus a matching
-    assign line for the filtered project list. The tab-switch script below
-    is generic over every project-tab / project-panel element, so no JS
-    change is needed.
+    One list, no category tabs: physics projects first, then software,
+    each in its own `order`. project_type still sets that order. A project
+    with project_type "ml" (reserved) needs its own assign line and a
+    concat here before it shows up.
   {%- endcomment -%}
 
   <section class="project-index" id="project-index" aria-labelledby="project-index-title">
@@ -39,86 +36,14 @@ description: "Research implementations, and the software and design systems buil
       <h2 id="project-index-title">projects</h2>
     </div>
 
-    <div class="project-tabs" role="tablist" aria-label="Project categories">
-      <button
-        type="button"
-        class="project-tab active"
-        role="tab"
-        aria-selected="true"
-        aria-controls="physics-panel"
-        id="physics-tab"
-        data-target="physics-panel"
-      >
-        <span class="project-tab__number" aria-hidden="true">01</span> quantum physics
-      </button>
-      <button
-        type="button"
-        class="project-tab"
-        role="tab"
-        aria-selected="false"
-        tabindex="-1"
-        aria-controls="software-panel"
-        id="software-tab"
-        data-target="software-panel"
-      >
-        <span class="project-tab__number" aria-hidden="true">02</span> software development
-      </button>
+    <div class="project-list">
+      {% for project in home_projects %}
+        {%
+          include project-card.html
+          project=project
+          index=forloop.index
+        %}
+      {% endfor %}
     </div>
-
-    <section class="project-panel" id="physics-panel" role="tabpanel" aria-labelledby="physics-tab">
-      <div class="project-list">
-        {% for project in physics_projects %}
-          {%
-            include project-card.html
-            project=project
-            index=forloop.index
-          %}
-        {% endfor %}
-      </div>
-    </section>
-
-    <section class="project-panel" id="software-panel" role="tabpanel" aria-labelledby="software-tab" hidden>
-      <div class="project-list">
-        {% for project in software_projects %}
-          {%
-            include project-card.html
-            project=project
-            index=forloop.index
-          %}
-        {% endfor %}
-      </div>
-    </section>
   </section>
 </main>
-
-<script>
-  (function () {
-    var tabs = Array.from(document.querySelectorAll('.project-tab'));
-    var panels = Array.from(document.querySelectorAll('.project-panel'));
-
-    function activate(tab) {
-      tabs.forEach(function (t) {
-        var selected = t === tab;
-        t.classList.toggle('active', selected);
-        t.setAttribute('aria-selected', selected);
-        t.tabIndex = selected ? 0 : -1;
-      });
-      panels.forEach(function (panel) {
-        panel.hidden = panel.id !== tab.getAttribute('aria-controls');
-      });
-    }
-
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () {
-        activate(tab);
-      });
-      tab.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-        next.focus();
-        activate(next);
-      });
-    });
-  })();
-</script>
