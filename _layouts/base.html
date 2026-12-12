@@ -145,7 +145,18 @@
         // once the reader moves from the open environment into content.
         if (topNav && topNav.dataset.navContext === 'hero') {
           var projectIndex = document.getElementById('project-index');
+          var researchLink = topNav.querySelector('[data-nav-section="research"]');
           var projectsLink = topNav.querySelector('[data-nav-section="projects"]');
+          var projectsSection = document.getElementById('projects');
+          var setCurrent = function(link, on) {
+            if (!link) return;
+            link.classList.toggle('active', on);
+            if (on) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          };
           var logo = document.getElementById('nav-logo');
           var logoSection = document.getElementById('logo-section');
           var contentThreshold = 48;
@@ -165,14 +176,12 @@
           var updateNavSurface = function() {
             var inContent = getScrollTop() >= contentThreshold;
             topNav.classList.toggle('top-nav--scrolled', inContent);
-            if (projectsLink) {
-              projectsLink.classList.toggle('active', inContent);
-              if (inContent) {
-                projectsLink.setAttribute('aria-current', 'location');
-              } else {
-                projectsLink.removeAttribute('aria-current');
-              }
-            }
+            // research is current from the first section on, projects once
+            // its own section reaches the top of the screen.
+            var inProjects = !!projectsSection
+              && projectsSection.getBoundingClientRect().top - topNav.offsetHeight - 24 <= 0;
+            setCurrent(researchLink, inContent && !inProjects);
+            setCurrent(projectsLink, inProjects);
             if (logoSection) logoSection.hidden = !inContent;
             if (logo) {
               logo.setAttribute('aria-label', inContent ? 'Sung-Min Park — projects' : 'Sung-Min Park home');
