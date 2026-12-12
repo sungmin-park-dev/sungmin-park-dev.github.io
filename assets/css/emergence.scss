@@ -33,3 +33,6 @@
 @use 'emergence/pages/projects';
 @use 'emergence/pages/about';
 @use 'emergence/pages/post';
+
+// 7. Portfolio layout (plain single-column look, loaded last)
+@use 'emergence/portfolio';

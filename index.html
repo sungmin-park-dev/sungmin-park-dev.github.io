@@ -9,7 +9,16 @@ description: "Research implementations, and the software and design systems buil
 <main class="project-home" id="main-content">
   <header class="home-hero">
     <h1 aria-label="Sung-Min Park" translate="no">Sung-Min Park</h1>
+    {% assign p = site.data.profile %}
+    <p class="home-hero__affiliation">{{ p.program }}, {{ p.institution }}</p>
     <p class="home-hero__tagline">physics at KAIST · a student of quantum matter, computation, and the spaces between</p>
+    <ul class="home-links" aria-label="Links">
+      {% if p.social.github %}<li><a href="{{ p.social.github }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>{% endif %}
+      {% if p.social.linkedin %}<li><a href="{{ p.social.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>{% endif %}
+      {% if p.email %}<li><a href="mailto:{{ p.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a></li>{% endif %}
+      {% if p.cv_url and p.cv_url != "" %}<li><a href="{{ p.cv_url }}" target="_blank" rel="noopener"><i class="fas fa-file-lines" aria-hidden="true"></i>CV</a></li>{% endif %}
+      <li><a href="/about/"><i class="fas fa-user" aria-hidden="true"></i>About</a></li>
+    </ul>
   </header>
 
   {% assign physics_projects = site.projects | where: 'project_type', 'physics' | sort: 'order' %}
