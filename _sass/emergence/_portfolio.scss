@@ -136,8 +136,9 @@ html[data-theme="light"] {
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
-// One project list under the heading, no category tabs.
+// Research and projects: two groups on one screen, no category tabs.
 .project-index__header + .project-list { margin-top: 1.5rem; }
+.project-index + .project-index { margin-top: 3.5rem; }
 
 // Projects as cards: a two-column grid that drops to one column on phones.
 .project-list {

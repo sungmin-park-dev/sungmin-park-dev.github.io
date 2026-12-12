@@ -23,21 +23,36 @@ description: "Research implementations, and the software and design systems buil
 
   {% assign physics_projects = site.projects | where: 'project_type', 'physics' | sort: 'order' %}
   {% assign software_projects = site.projects | where: 'project_type', 'software' | sort: 'order' %}
-  {% assign home_projects = physics_projects | concat: software_projects %}
   {%- comment -%}
-    One list, no category tabs: physics projects first, then software,
-    each in its own `order`. project_type still sets that order. A project
-    with project_type "ml" (reserved) needs its own assign line and a
-    concat here before it shows up.
+    Two groups on one screen, no tabs: "research" lists project_type
+    physics, "projects" lists project_type software, each by `order`.
+    A project with project_type "ml" (reserved) needs its own assign line
+    and a place in one of the groups before it shows up.
   {%- endcomment -%}
 
-  <section class="project-index" id="project-index" aria-labelledby="project-index-title">
+  <section class="project-index" id="project-index" aria-labelledby="research-title">
     <div class="project-index__header">
-      <h2 id="project-index-title">projects</h2>
+      <h2 id="research-title">research</h2>
     </div>
 
     <div class="project-list">
-      {% for project in home_projects %}
+      {% for project in physics_projects %}
+        {%
+          include project-card.html
+          project=project
+          index=forloop.index
+        %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="project-index" id="software-projects" aria-labelledby="projects-title">
+    <div class="project-index__header">
+      <h2 id="projects-title">projects</h2>
+    </div>
+
+    <div class="project-list">
+      {% for project in software_projects %}
         {%
           include project-card.html
           project=project

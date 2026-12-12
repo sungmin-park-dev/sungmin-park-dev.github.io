@@ -60,9 +60,9 @@ Important contracts:
 
 - Project entries use folder pages such as `_projects/example-project/index.md`.
 - Homepage projects must set `project_type: physics` or
-  `project_type: software`. The homepage shows one list with no category
-  tabs: physics first, then software, each by `order`. A third value,
-  `ml` (applied ML / signal processing), is reserved; add it to the list
+  `project_type: software`. The homepage shows two groups on one screen,
+  no tabs: "research" (physics) and "projects" (software), each by `order`. A third value,
+  `ml` (applied ML / signal processing), is reserved; add it to a group
   in `index.html` when the first such project is ready (see the comment
   there).
 - Valid project `status` values are `completed`, `in-progress`, and `planned`.
