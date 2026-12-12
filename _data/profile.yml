@@ -25,6 +25,10 @@ social:
   linkedin: "https://www.linkedin.com/in/smpark-works"
   # instagram: "https://www.instagram.com/parksm0226"  # uncomment if needed
 
+# --- Projects ---
+# The emergence organization (swap for the emergence site once it exists)
+emergence_url: "https://github.com/emergence-project"
+
 # --- Research Interests ---
 research:
   physics:

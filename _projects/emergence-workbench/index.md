@@ -2,7 +2,7 @@
 title: "Emergence Workbench"
 description: "A local Mac workbench where several AI agents carry theoretical research forward and every step waits for human review."
 icon: fas fa-diagram-project
-tags: ["AI Agents", "Research Tools", "TypeScript"]
+tags: ["emergence", "AI Agents", "Research Tools", "TypeScript"]
 link: "https://github.com/emergence-project/emergence-workbench"
 github_repo: "emergence-project/emergence-workbench"
 permalink: /projects/emergence-workbench/
@@ -16,6 +16,8 @@ project_type: software
 Emergence Workbench is an experimental, open-source (MIT) workspace for
 theoretical research with several AI agents. It runs locally on a Mac with
 Claude Code, and optionally Codex and Gemini.
+
+Part of [emergence]({{ site.data.profile.emergence_url }}).
 
 ## Features
 
