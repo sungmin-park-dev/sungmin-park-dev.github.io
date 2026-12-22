@@ -17,7 +17,7 @@ status: "Completed military service in November 2026; returning to the program i
 
 # --- Contact ---
 email: "sungmin.park@kaist.ac.kr"
-cv_url: "/assets/files/CV.pdf"
+cv_url: ""  # empty hides the CV links; set the path when a new CV is ready
 
 # --- Social Links ---
 social:
